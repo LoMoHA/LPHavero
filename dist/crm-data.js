@@ -82,5 +82,40 @@
     });
   }
 
-  window.HAVERO_CRM_SEED = { version: 1, customers, catalog, orders };
+  const complaintExamples = [
+    { customer: 1, receivedDate: "2026-11-03", category: "Udført arbejde", subject: "Muldvarpeskud efter fældebesøg", status: "Under behandling", priority: "Høj", description: "Der er kommet nye skud i den sydlige del af plænen efter sidste besøg.", replyDate: "2026-11-04T10:15:00+01:00", reply: "Tak for beskeden. Vi undersøger forløbet og vender tilbage med en plan for opfølgning.", note: "Aftal kontrolbesøg; gennemgå fældernes placering og notér resultatet." },
+    { customer: 7, receivedDate: "2026-11-05", category: "Skade på have", subject: "Spor efter kørsel i græsplænen", status: "Afventer kunde", priority: "Normal", description: "Jeg kan se hjulspor ved indkørslen efter arbejdet. Jeg sender gerne et billede.", replyDate: "2026-11-05T14:30:00+01:00", reply: "Vi beklager generne. Send gerne et foto af området, så vurderer vi sagen.", note: "Afventer foto fra kunden før vurdering af udbedring." },
+    { customer: 13, receivedDate: "2026-11-07", category: "Produkt", subject: "Beskadiget beskyttelsesnet", status: "Ny", priority: "Normal", description: "Nettet var flosset i kanten ved udpakning. Ønsker ombytning.", replyDate: "2026-11-07T09:05:00+01:00", reply: "Vi har modtaget din reklamation og undersøger mulighederne for ombytning.", note: "Kontrollér lager og dokumentation for leverancen." },
+    { customer: 22, receivedDate: "2026-11-08", category: "Aftale og tidsplan", subject: "Forsinket ankomst til aftalt besøg", status: "Løsning tilbudt", priority: "Lav", description: "Besøget begyndte senere end aftalt, og jeg fik ikke besked om forsinkelsen.", replyDate: "2026-11-08T16:20:00+01:00", reply: "Det beklager vi. Vi tilbyder en ny gennemgang uden beregning.", note: "Tilbud om opfølgende gennemgang sendt; afventer kundens svar." },
+    { customer: 31, receivedDate: "2026-11-10", category: "Fakturering", subject: "Spørgsmål til antal arbejdstimer", status: "Under behandling", priority: "Høj", description: "Fakturaen viser flere timer, end jeg havde noteret fra besøget.", replyDate: "2026-11-10T11:10:00+01:00", reply: "Vi gennemgår tidsregistreringen og vender tilbage med en forklaring.", note: "Sammenhold arbejdsseddel med ordre og fakturagrundlag." },
+    { customer: 42, receivedDate: "2026-11-12", category: "Udført arbejde", subject: "Ingen synlig effekt efter behandling", status: "Afventer kunde", priority: "Normal", description: "Jeg er usikker på, om behandlingen har virket. Der er fortsat aktivitet i haven.", replyDate: "2026-11-13T08:40:00+01:00", reply: "Fortæl gerne, hvor du har observeret ny aktivitet, og hvornår den sidst blev set.", note: "Vurder om sagen kræver kontrolbesøg; aftal observationstidspunkt med kunden." },
+    { customer: 55, receivedDate: "2026-11-14", category: "Kommunikation", subject: "Manglende besked om adgang", status: "Ny", priority: "Lav", description: "Jeg fik ikke at vide, om havelågen skulle stå ulåst under besøget.", replyDate: "2026-11-14T12:00:00+01:00", reply: "Tak fordi du gør os opmærksom på det. Vi præciserer adgangsaftaler fremover.", note: "Tilføj adgangsinstruktion til kundekort og gennemgå bookingrutine." },
+    { customer: 68, receivedDate: "2026-11-17", category: "Udført arbejde", subject: "Ønsker gennemgang af udført opgave", status: "Lukket", priority: "Normal", description: "Jeg havde forventet en kort gennemgang af resultatet efter arbejdet.", replyDate: "2026-11-18T15:10:00+01:00", reply: "Vi har gennemgået opgaven sammen og forklaret resultatet. Tak for dialogen.", note: "Opfølgning gennemført telefonisk; kunden bekræftede, at sagen er løst." },
+    { customer: 81, receivedDate: "2026-11-20", category: "Produkt", subject: "Forkert antal fælder leveret", status: "Lukket", priority: "Lav", description: "Jeg modtog færre fælder end angivet på ordrebekræftelsen.", replyDate: "2026-11-21T13:25:00+01:00", reply: "De manglende fælder er sendt. Beklager fejlen.", note: "Efterlevering registreret; kunden har bekræftet modtagelse." },
+    { customer: 94, receivedDate: "2026-11-23", category: "Udført arbejde", subject: "Ny aktivitet ved bedet efter afsluttet sag", status: "Løsning tilbudt", priority: "Normal", description: "Der er kommet et nyt skud ved bedet. Er det dækket af den tidligere opgave?", replyDate: "2026-11-24T10:00:00+01:00", reply: "Vi tilbyder at vurdere området ved næste besøg og afklare, om det hører til samme opgave.", note: "Afklar aftalens omfang og eventuel opfølgning ved næste besøg." }
+  ];
+  const complaints = complaintExamples.map((example, index) => {
+    const customer = customers[example.customer - 1];
+    const order = orders.find((entry) => entry.customerId === customer.id);
+    return {
+      id: `rekl-${String(index + 1).padStart(3, "0")}`,
+      customerId: customer.id,
+      orderId: order?.id || "",
+      subject: example.subject,
+      category: example.category,
+      receivedDate: example.receivedDate,
+      status: example.status,
+      priority: example.priority,
+      description: example.description,
+      customerDialogue: [
+        { date: `${example.receivedDate}T09:00:00+01:00`, author: customer.name, text: example.description },
+        { date: example.replyDate, author: "HaveRo", text: example.reply }
+      ],
+      companyDialogue: [
+        { date: example.replyDate, author: "HaveRo", text: example.note }
+      ]
+    };
+  });
+
+  window.HAVERO_CRM_SEED = { version: 1, customers, catalog, orders, complaints };
 })();

@@ -52,6 +52,19 @@ td .row-action{border:0;background:transparent;color:#345a42;text-decoration:und
 .status[data-status="Afventer"]{background:#f6efd9;color:#725912}
 .status[data-status="Annulleret"]{background:#f2e4df;color:#8a422d}
 .catalog-note{margin:-7px 0 20px}
+.complaint-note{margin:-7px 0 18px}
+.dialogue-card{min-width:0;border:1px solid var(--line);border-radius:5px;padding:13px;background:#fff}
+.dialogue-card.internal{background:#f6f7f1}
+.dialogue-card h3{margin:0 0 4px;font:21px/1.2 var(--serif)}
+.dialogue-card>p{margin:0 0 12px;color:var(--muted);font-size:11px}
+.dialogue-history{display:grid;gap:8px;max-height:180px;overflow:auto;margin-bottom:12px}
+.dialogue-message{padding:9px 10px;border-left:3px solid #aebd9b;background:#f8f9f5;border-radius:0 3px 3px 0}
+.internal .dialogue-message{border-left-color:#d5a848;background:#fffdf6}
+.dialogue-message strong,.dialogue-message time{display:block}
+.dialogue-message strong{font-size:12px}
+.dialogue-message time{margin:2px 0 5px;color:var(--muted);font-size:10px}
+.dialogue-message p{margin:0;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty-dialogue{margin:0;padding:10px;color:var(--muted);font-size:12px}
 .catalog-grid{display:grid;grid-template-columns:1fr;gap:12px}
 .catalog-card{border:1px solid var(--line);border-radius:5px;padding:16px;background:#fff}
 .catalog-card h3{margin:9px 0 6px;font:21px/1.2 var(--serif)}
@@ -89,7 +102,7 @@ dialog form{padding:22px}
  .toolbar{padding:10px}.tabs{width:100%;justify-content:space-between}.tab{padding-inline:8px;font-size:12px}
  .tools{width:100%;justify-content:flex-start}.tools .button{font-size:11px;padding:7px 8px;min-height:36px}
  .panel{padding:20px 12px 15px}.panel-head{align-items:flex-start}.panel-head .button{font-size:11px;padding-inline:9px}
- table{min-width:630px}#panel-orders table{min-width:790px}
+ table{min-width:630px}#panel-orders table{min-width:790px}#panel-complaints table{min-width:900px}
  .warning{font-size:12px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
