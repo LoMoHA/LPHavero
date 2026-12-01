@@ -1,0 +1,24 @@
+HAVERO — VIDEO PÅ 20 SEKUNDER
+STATUS: Videoen er ikke genereret. Denne fil er en færdig produktionsbrief til det manglende videoværktøj.
+
+Format: 16:9, ønsket 1920 × 1080, præcis 20 sekunder. Naturtro, fiktiv dansk kundehave. Skovgrøn, salvie, creme og diskret terrakotta. Naturligt sommerlys. Brug de eksisterende billeder som karakter- og stilreference, ikke som dokumentation for en virkelig opgave.
+Referencer: dist/assets/team-photo.png (havemand, uniform, hvid dværgschnauzer og ænder); dist/assets/duck-photo.png (and med snegl); dist/assets/garden-photo.png (havemiljø).
+
+00:00–00:04: Havemanden går ind i kundehaven med den hvide dværgschnauzer og to ænder. Rolig bevægelse fremad med kameraet. Uniform og ansigt svarer til referencebilledet.
+00:04–00:10: Hunden snuser ved et friskt muldvarpeskud, reagerer og fanger en lille muldvarp. Vis fangsten uden blod eller synlige skader. Havemanden ses ved siden af og holder overblik.
+00:10–00:16: To ænder går langs et højbed og søger i den fugtige jord. Den ene finder en snegl, tager den i næbbet og sluger den. Naturlig, tydelig bevægelse og realistisk anatomi.
+00:16–00:20: Havemanden står ved højbedet, hunden sidder ved siden af, og ænderne søger roligt i baggrunden. Slut på et roligt bredt billede af hele holdet.
+
+Ingen dramatisering, blod, synlige sår, forvredne dyr, ekstra lemmer eller tekst genereret inde i billedet. Kameraet skal vise handling, ikke blot panorere over stillbilleder. Brug sammenhængende bevægelse og samme figurer gennem filmen. Lyd er valgfri; tilføj ikke musik uden afklarede rettigheder. Tekstning findes i dist/assets/havero-da.vtt og havero-en.vtt og skal afstemmes med den færdige films tidsforløb.
+
+ENGLISH PRODUCTION PROMPT
+Create an exactly 20-second photorealistic fictional Danish garden service film, 16:9, ideally 1920 x 1080. Match the fictional gardener's face and forest-green uniform, the WHITE MINIATURE SCHNAUZER, and two ducks to team-photo.png. Match the garden lighting and muted green, cream and terracotta palette to garden-photo.png. Use duck-photo.png as reference for the duck finding a slug. Preserve character identity and realistic anatomy throughout. This is a fictional customer visit, not a record of a real job.
+00–04 seconds: the gardener enters the lush garden with the white miniature schnauzer and two ducks; a gentle forward camera move.
+04–10 seconds: the dog sniffs beside a fresh molehill, responds and catches a small mole. The gardener supervises nearby. Non-graphic: no blood, wounds or close-ups of injury.
+10–16 seconds: two ducks actively forage along a raised bed. One finds a slug, picks it up in its bill and swallows it. Clearly show the action with realistic movement.
+16–20 seconds: a calm wide closing shot of the gardener by the raised bed, the seated dog beside him, and the ducks foraging behind.
+Show genuine generated subject movement, not a still-image slideshow or only camera pans. No extra limbs, distorted animals, embedded lettering, watermarks or unlicensed music. Optional natural garden ambience. Exactly 20 seconds total. Add provided Danish or English captions as a separate subtitle track after confirming timing against the finished clip.
+
+INTEGRATION / INTEGRERING
+When generated, save the verified MP4 as dist/assets/havero-kundehave-20s.mp4, then replace const reviewVideoSource=null in dist/script.js with const reviewVideoSource='assets/havero-kundehave-20s.mp4'. Verify actual duration, video playback, captions and mobile layout before marking the film complete. Update the planned-duration label to actual duration and adapt introductory copy from planned to completed film.
+Når filmen er genereret, gem den kontrollerede MP4 som dist/assets/havero-kundehave-20s.mp4. Skift derefter reviewVideoSource fra null til billedstien i script.js. Kontroller reel varighed, afspilning, undertekster og mobilvisning. Skift teksten om planlagt varighed til faktisk varighed og ret introduktionen, så filmen beskrives som færdig.

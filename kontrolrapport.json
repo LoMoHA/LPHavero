@@ -1,0 +1,25 @@
+{
+  "checkedAt": "2026-11-12T10:09:39.044Z",
+  "pagesChecked": 10,
+  "languages": [
+    "da",
+    "en"
+  ],
+  "localReferencesChecked": 72,
+  "javascriptSyntax": "passed",
+  "video": {
+    "source": null,
+    "status": "missing",
+    "playbackVerified": false
+  },
+  "trustpilot": {
+    "status": "awaiting_verified_business_profile",
+    "inventedScoreAdded": false
+  },
+  "browserLayoutVerified": false,
+  "publication": {
+    "status": "not_published",
+    "reason_da": "Video mangler, afspilning er ikke kontrolleret, og der er ingen verificeret Trustpilot-profil.",
+    "reason_en": "Video is missing, playback is unverified, and no verified Trustpilot profile was provided."
+  }
+}

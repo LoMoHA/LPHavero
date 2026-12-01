@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#263e31">
+  <meta name="description" content="HaveRo CRM-demo med fiktive kunder, ydelser og ordrer.">
+  <title>HaveRo CRM · Demo</title>
+  <link rel="stylesheet" href="crm.css">
+  <script src="crm-data.js" defer></script>
+  <script src="crm.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Gå til indhold</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="crm.html" aria-label="HaveRo CRM startside">HaveRo <span>CRM</span></a>
+      <a class="site-link" href="index.html">Til HaveRo-hjemmesiden ↗</a>
+    </div>
+  </header>
+  <main id="main" class="layout">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Kunde- og ordrestyring · Undervisningsdemo</p>
+        <h1>HaveRo <em>CRM</em></h1>
+        <p>Et lille ERP-værksted med kunder, produktkatalog og opgaver samlet ét sted.</p>
+      </div>
+      <div class="warning" role="note">
+        <strong>Kun fiktive testdata.</strong> Ændringer gemmes lokalt i denne browser. E-mails bruger example.invalid, og telefonnumre er ugyldige testnumre. Brug ikke personoplysninger eller rigtige kundedata: løsningen har ingen server, login eller adgangskontrol.
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <div id="fatal" class="fatal" role="alert" hidden></div>
+
+    <section class="metrics" aria-label="Nøgletal">
+      <article class="metric"><span>Kunder</span><strong id="metric-customers">—</strong><small>Aktive kunder</small></article>
+      <article class="metric"><span>Ordrer</span><strong id="metric-orders">—</strong><small>Alle statusser</small></article>
+      <article class="metric"><span>Åbne opgaver</span><strong id="metric-open">—</strong><small>Afventer eller planlagt</small></article>
+      <article class="metric"><span>Afsluttet salg</span><strong id="metric-sales">—</strong><small>Inkl. moms · demotal</small></article>
+    </section>
+
+    <section class="workspace" aria-label="CRM-arbejdsområde">
+      <div class="toolbar">
+        <nav class="tabs" aria-label="CRM-sektioner">
+          <button type="button" class="tab active" data-tab="customers" aria-pressed="true">Kunder <span id="tab-customers"></span></button>
+          <button type="button" class="tab" data-tab="orders" aria-pressed="false">Ordrer <span id="tab-orders"></span></button>
+          <button type="button" class="tab" data-tab="catalog" aria-pressed="false">Produkter & ydelser</button>
+        </nav>
+        <div class="tools">
+          <button class="button secondary" id="export-data" type="button">Eksportér backup</button>
+          <label class="button secondary import-button">Importér backup<input id="import-data" type="file" accept=".json,application/json"></label>
+          <button class="button quiet" id="reset-data" type="button">Nulstil demo</button>
+        </div>
+      </div>
+
+      <section class="panel" id="panel-customers" aria-labelledby="heading-customers">
+        <div class="panel-head">
+          <div><p class="eyebrow">Relationer</p><h2 id="heading-customers">Kunder</h2></div>
+          <button class="button primary" type="button" data-action="new-customer">+ Opret kunde</button>
+        </div>
+        <div class="filters">
+          <label class="search">Søg kunder<input id="customer-search" type="search" placeholder="Navn, e-mail, by eller kundenr."></label>
+          <label>Kundetype<select id="customer-type"><option value="">Alle typer</option><option value="Privat">Privat</option><option value="Erhverv">Erhverv</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">Kunde</th><th scope="col">Kontakt</th><th scope="col">Område</th><th scope="col">Ordrer</th><th scope="col">Handling</th></tr></thead><tbody id="customer-rows"></tbody></table>
+        </div>
+        <p class="table-note" id="customer-count"></p>
+      </section>
+
+      <section class="panel" id="panel-orders" aria-labelledby="heading-orders" hidden>
+        <div class="panel-head">
+          <div><p class="eyebrow">Salg & opgaver</p><h2 id="heading-orders">Ordrer</h2></div>
+          <button class="button primary" type="button" data-action="new-order">+ Opret ordre</button>
+        </div>
+        <div class="filters">
+          <label class="search">Søg ordrer<input id="order-search" type="search" placeholder="Ordrenr., kunde eller ydelse"></label>
+          <label>Status<select id="order-status"><option value="">Alle statusser</option><option>Afventer</option><option>Planlagt</option><option>Afsluttet</option><option>Faktureret</option><option>Annulleret</option></select></label>
+        </div>
+        <div class="table-wrap">
+          <table><thead><tr><th scope="col">Ordre</th><th scope="col">Kunde</th><th scope="col">Vare / ydelse</th><th scope="col">Dato</th><th scope="col">Status</th><th scope="col">I alt</th><th scope="col">Handling</th></tr></thead><tbody id="order-rows"></tbody></table>
+        </div>
+        <p class="table-note" id="order-count"></p>
+      </section>
+
+      <section class="panel" id="panel-catalog" aria-labelledby="heading-catalog" hidden>
+        <div class="panel-head">
+          <div><p class="eyebrow">Priser & sortiment</p><h2 id="heading-catalog">Produkter & ydelser</h2></div>
+          <button class="button primary" type="button" data-action="new-item">+ Opret produkt eller ydelse</button>
+        </div>
+        <p class="muted catalog-note">Eksempelpriser er vejledende og skal afklares før salg. Beløb i DKK inkl. moms. Ordrelinjer beholder den pris, der gjaldt ved oprettelsen.</p>
+        <div class="catalog-grid" id="catalog-items"></div>
+      </section>
+    </section>
+    <footer><span>HaveRo CRM · Fiktiv undervisningsdemo</span><span id="storage-status">Browserlager</span></footer>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">HaveRo CRM</p><h2 id="editor-title"></h2></div><button class="icon-button" type="button" data-action="close-dialog" aria-label="Luk">×</button></div>
+      <div id="form-fields" class="form-fields"></div>
+      <div class="dialog-actions"><button class="button secondary" type="button" data-action="close-dialog">Annuller</button><button class="button primary" type="submit">Gem</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

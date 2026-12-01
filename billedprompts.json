@@ -1,0 +1,32 @@
+{
+  "method": "built-in image_gen",
+  "description_da": "Originale prompts og gemte billedfiler. Alle personer og miljøer er fiktive.",
+  "description_en": "Original prompts and saved image files. All people and settings are fictional.",
+  "assets": [
+    {
+      "name": "garden",
+      "prompt": "Photorealistic editorial photograph for a Danish gardening service website, fictional private Danish garden in early summer: lush lawn, perennial borders, brick path and mature apple tree, inviting terrace at edge, no people. Restrained forest green, sage, warm cream and subtle terracotta palette. Authentic lived-in garden, soft natural morning light, fine botanical detail, 35mm architectural photography, landscape composition. No text, no logos, no watermark.",
+      "file": "dist/assets/garden-photo.png"
+    },
+    {
+      "name": "allotment",
+      "prompt": "Photorealistic editorial photograph for a Danish gardening website: fictional Danish allotment garden with a charming small sage-green wooden cabin, raised vegetable beds, a terracotta pot, fruit bushes and a modest table for coffee. Early summer, realistic unmanicured botanical details, warm daylight, muted forest green and cream palette, welcoming and credible, landscape framing. No people, no lettering, no logos, no watermark.",
+      "file": "dist/assets/allotment-photo.png"
+    },
+    {
+      "name": "terrace",
+      "prompt": "Photorealistic editorial architectural photograph of a fictional Danish city rooftop terrace: safe solid railing, raised wooden beds, lush herbs and ornamental grasses, terracotta planters, two understated outdoor chairs, soft Copenhagen-like city roofs in background. Realistic Nordic summer daylight, calm forest green and warm neutral palette, natural materials, garden service website photography, landscape framing. No people, no text, no logos, no watermark.",
+      "file": "dist/assets/terrace-photo.png"
+    },
+    {
+      "name": "team",
+      "prompt": "Photorealistic editorial photograph for a fictional Danish garden service called HaveRo, landscape composition: a fictional approachable middle-aged male gardener in a forest-green work overshirt and trousers, cream undershirt and subtle terracotta apron details, no lettering. He crouches in a lush Danish vegetable garden next to a WHITE MINIATURE SCHNAUZER with clearly recognizable wiry beard and eyebrows. The small white dog is sitting, gently holding a small intact brown mole in its mouth; non-graphic, no blood, no injury detail. On the gardener's other side two ducks forage around raised beds looking for slugs; one duck visibly holds a small slug at the tip of its beak. All subjects visible, realistic animal anatomy, relaxed natural pose, documentary garden photography, soft morning light, sage green and warm cream palette. Fictional people and location. No text, no logos, no watermark.",
+      "file": "dist/assets/team-photo.png"
+    },
+    {
+      "name": "duck",
+      "prompt": "Photorealistic close editorial garden photograph: a healthy duck standing among damp green vegetable leaves and rich soil beside a raised bed, holding a small brown slug at the tip of its beak; one other duck foraging softly out of focus in the background. Entire main duck visible including feet and bill, accurate anatomy, non-graphic, no blood. Fictional Danish kitchen garden, gentle summer morning light, sophisticated forest green, sage and terracotta tones for a calm gardening website. Landscape framing, natural details, not staged studio photography. No text, no logos, no watermark.",
+      "file": "dist/assets/duck-photo.png"
+    }
+  ]
+}
